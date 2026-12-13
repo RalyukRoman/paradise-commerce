@@ -4,18 +4,28 @@
 
 ## Tech Stack & Core Libraries
 
+- **Package Manager:** `pnpm` (do not use `npm` or `yarn`).
 - **Framework:** Expo (React Native) with TypeScript (strict mode).
 - **Navigation:** Expo Router (file-based routing in `app/`).
-- **Server State & Data Fetching:** TanStack Query (`@tanstack/react-query`) + Axios.
+- **Server State & API Client:** TanStack Query (`@tanstack/react-query`) + `openapi-fetch` + `openapi-react-query` with types auto-generated via `openapi-typescript`.
 - **UI & Assets:** Handle image loading states, placeholders/fallbacks, and caching for remote media URLs.
 - **Notifications:** Expo Push Notifications (when implemented).
 
-## Architecture & Modularity
+## Architecture & Directory Structure
 
-- **Feature-First Structure:** Keep routing (`app/`) thin. Place domain logic, components, hooks, and types inside isolated feature modules (`src/features/<feature-name>/`) so multiple developers can work concurrently without merge conflicts.
-- **API Layer:** Centralize Axios instance configuration (base URL from `EXPO_PUBLIC_API_URL`, auth interceptors, error parsing) in a shared API client module.
-- **Type Synchronization:** Mirror backend DTOs in TypeScript using exact `camelCase` field names. Never write manual snake_case/PascalCase mappers.
-- **Error Handling:** Parse standard `ProblemDetails` (RFC 7807) responses from the backend to display user-friendly validation and domain error messages.
+- **Thin Routing (`app/`):** Keep Expo Router screens thin — they should primarily compose components from `src/features/` and handle route parameters.
+- **Shared Layer (`src/shared/`):** Place cross-cutting and reusable building blocks here:
+  - `src/shared/api/` — Base `openapi-fetch` client, auth/localization middleware, `$api` query client, and auto-generated `schema.d.ts`.
+  - `src/shared/components/` — Reusable UI primitives (buttons, inputs, modals, loaders).
+  - `src/shared/hooks/` — Global utility hooks (e.g., `useDebounce`, `useNetworkStatus`).
+  - `src/shared/utils/` — Formatters (e.g., `UAH` currency formatting, dates) and helpers.
+- **Feature Modules (`src/features/<feature-name>/`):** Keep domain-specific logic, feature components, feature hooks, and local state isolated per feature module to avoid merge conflicts. Features may import from `src/shared/`, but should avoid tight cross-imports between different features.
+
+## API Contract & Data Rules
+
+- **Auto-Generated Types:** Do not manually write TypeScript interfaces for backend DTOs. Regenerate `src/shared/api/schema.d.ts` from the backend Swagger/OpenAPI spec whenever API contracts change.
+- **Naming Conventions:** Backend JSON uses `camelCase` by default — use generated types directly without manual case mappers.
+- **Error Handling:** Parse standard `ProblemDetails` (RFC 7807) error responses from `$api` queries/mutations to display user-friendly validation and domain error messages.
 - **Localization & Currency:** Default to Ukrainian (`uk-UA`) and `UAH` (₴). Keep UI strings organized and avoid hardcoding currency symbols inside logic.
 
 ## Implemented Features Log
