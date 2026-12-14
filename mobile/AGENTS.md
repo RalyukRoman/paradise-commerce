@@ -15,7 +15,8 @@
 
 - **Thin Routing (`app/`):** Keep Expo Router screens thin — they should primarily compose components from `src/features/` and handle route parameters.
 - **Shared Layer (`src/shared/`):** Place cross-cutting and reusable building blocks here:
-  - `src/shared/api/` — Base `openapi-fetch` client, auth/localization middleware, `$api` query client, and auto-generated `schema.d.ts`.
+  - `src/shared/api/` — Base `openapi-fetch` client, auth/localization middleware, `$api` query client, query persister, and auto-generated `schema.d.ts`.
+  - `src/shared/storage/` — Backend-agnostic `KeyValueStorage` interface and active `appStorage` adapter (currently `@react-native-async-storage/async-storage`, swappable for `react-native-mmkv`).
   - `src/shared/components/` — Reusable UI primitives (buttons, inputs, modals, loaders).
   - `src/shared/hooks/` — Global utility hooks (e.g., `useDebounce`, `useNetworkStatus`).
   - `src/shared/utils/` — Formatters (e.g., `UAH` currency formatting, dates) and helpers.
@@ -32,4 +33,5 @@
 
 > *Instruction for AI:* When you finish implementing a new feature or screen, document its folder path, key hooks/screens, and important client-side rules below.
 
-- **Shared API & Server State (`src/shared/api/`):** Configured `openapi-fetch` (`fetchClient`), `openapi-react-query` (`$api`), TanStack `QueryClient` (`queryClient` + `QueryClientProvider` in `App.tsx`), `Accept-Language: uk-UA` and Bearer auth middleware reading `inMemoryAuthToken` synchronously. Token is hydrated once at app startup from `expo-secure-store` (`hydrateAuthToken` in `App.tsx`) and updated on login/logout via `saveAuthToken` / `clearAuthToken`. Includes RFC 7807 `ProblemDetails` helpers (`getApiErrorMessage`, `isProblemDetails`), placeholder `schema.d.ts`, and `pnpm generate:api` script. Base URL is read from `EXPO_PUBLIC_API_URL` (defaults to `http://10.0.2.2:5000`).
+- **Shared API & Server State (`src/shared/api/`):** Configured `openapi-fetch` (`fetchClient`), `openapi-react-query` (`$api`), TanStack `QueryClient` (`queryClient` + `PersistQueryClientProvider` in `App.tsx` with `queryPersister`, `gcTime` / `maxAge` of 24h), `Accept-Language: uk-UA` and Bearer auth middleware reading `inMemoryAuthToken` synchronously. Token is hydrated once at app startup from `expo-secure-store` (`hydrateAuthToken` in `App.tsx`) and updated on login/logout via `saveAuthToken` / `clearAuthToken`. Includes RFC 7807 `ProblemDetails` helpers (`getApiErrorMessage`, `isProblemDetails`), placeholder `schema.d.ts`, and `pnpm generate:api` script. Base URL is read from `EXPO_PUBLIC_API_URL` (defaults to `http://10.0.2.2:5000`).
+- **Key-Value Storage Abstraction (`src/shared/storage/`):** Defined `KeyValueStorage` interface (`keyValueStorage.ts`), `asyncKeyValueStorage` adapter (`asyncStorage.ts` using `@react-native-async-storage/async-storage`), and `appStorage` export (`index.ts`) consumed by `queryPersister` (`src/shared/api/queryPersister.ts`), allowing future migration to `react-native-mmkv` without touching consumers.

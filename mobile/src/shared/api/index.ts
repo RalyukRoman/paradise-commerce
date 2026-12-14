@@ -18,5 +18,11 @@ export {
   type ProblemDetails,
 } from './problemDetails';
 
+export {
+  QUERY_CACHE_MAX_AGE,
+  QUERY_CACHE_STORAGE_KEY,
+  queryPersister,
+} from './queryPersister';
+
 export { queryClient }                        from './queryClient';
 export type { components, operations, paths } from './schema';
