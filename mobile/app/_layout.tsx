@@ -1,13 +1,15 @@
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { Stack }                      from 'expo-router';
+import { StatusBar }                  from 'expo-status-bar';
+import { useEffect, useState }        from 'react';
+import { SafeAreaProvider }           from 'react-native-safe-area-context';
+
 import {
   hydrateAuthToken,
   QUERY_CACHE_MAX_AGE,
   queryClient,
   queryPersister,
+  subscribeFocusManager,
 } from '../src/shared/api';
 
 export default function RootLayout() {
@@ -17,6 +19,10 @@ export default function RootLayout() {
     hydrateAuthToken().finally(() => {
       setIsAuthReady(true);
     });
+  }, []);
+
+  useEffect(() => {
+    return subscribeFocusManager();
   }, []);
 
   if (!isAuthReady) {
@@ -30,6 +36,7 @@ export default function RootLayout() {
         persistOptions={{
           persister: queryPersister,
           maxAge: QUERY_CACHE_MAX_AGE,
+          buster: '1.0.0',
         }}
       >
         <Stack screenOptions={{ headerShown: false }}>

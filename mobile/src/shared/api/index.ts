@@ -24,5 +24,5 @@ export {
   queryPersister,
 } from './queryPersister';
 
-export { queryClient }                        from './queryClient';
+export { queryClient, subscribeFocusManager } from './queryClient';
 export type { components, operations, paths } from './schema';
