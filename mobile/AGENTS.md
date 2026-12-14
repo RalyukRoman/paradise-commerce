@@ -29,6 +29,13 @@
 - **Error Handling:** Parse standard `ProblemDetails` (RFC 7807) error responses from `$api` queries/mutations to display user-friendly validation and domain error messages.
 - **Localization & Currency:** Default to Ukrainian (`uk-UA`) and `UAH` (₴). Keep UI strings organized and avoid hardcoding currency symbols inside logic.
 
+## Code Style & Formatting
+
+- **Imports:**
+  - Separate multiline imports from other imports with blank lines.
+  - Group single-line imports together and align their `from` keywords vertically in a column when adjacent. Separating single-line imports into distinct logical groups with blank lines is allowed when it improves readability.
+- **Styles:** When a file grows large, extract its styles into a separate styles file (e.g., `*.styles.ts`) alongside the component/screen.
+
 ## Implemented Features Log
 
 > *Instruction for AI:* When you finish implementing a new feature or screen, document its folder path, key hooks/screens, and important client-side rules below.
