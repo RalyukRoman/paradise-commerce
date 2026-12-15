@@ -31,7 +31,7 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "generate:api": "openapi-typescript http://localhost:5000/swagger/v1/swagger.json -o src/shared/api/schema.d.ts"
+    "generate:api": "openapi-typescript http://localhost:5095/openapi/v1.json -o src/shared/api/schema.d.ts"
   },
   "private": true
 }
