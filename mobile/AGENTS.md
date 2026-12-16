@@ -1,3 +1,5 @@
+> **IMPORTANT:** Before doing any task, you MUST read and follow the global project guidelines located at `../AGENTS.md`.
+
 # Mobile App Instructions (`mobile/`)
 
 > **Rule:** The user's direct prompt overrides these instructions. Update this file whenever new libraries, architectural patterns, or implemented features are added to `mobile/`.
